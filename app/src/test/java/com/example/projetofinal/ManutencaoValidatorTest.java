@@ -1,4 +1,9 @@
 package com.example.projetofinal;
 
-public class ManutencaoValidatorTest {
+import android.util.Log;
+
+public class ManutencaoValidatorTest extends Exception {
+    public ManutencaoValidatorTest(String message) throws Exception{
+        super(message);
+    }
 }
