@@ -7,6 +7,8 @@ import com.example.projetofinal.validation.ManutencaoValidator;
 import com.example.projetofinal.R;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -30,12 +32,37 @@ public class CadastroManutencaoActivity extends AppCompatActivity {
         valor = findViewById(R.id.edtValor);
         km = findViewById(R.id.edtKm);
         data = findViewById(R.id.edtData);
+        data.addTextChangedListener(mascaraData());
         findViewById(R.id.btnSalvar).setOnClickListener(v -> salvar());
         id = getIntent().getLongExtra(MainActivity.Manutencao_ID_Extra, -1L);
         if (id > 0) {
             ((TextView) findViewById(R.id.txtCabecalho)).setText("Editar manutenção #" + id);
             if (estado == null) preencher();
         }
+    }
+
+    /** Insere as barras da data enquanto o usuário digita só os números. */
+    private TextWatcher mascaraData() {
+        return new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int inicio, int qtd, int depois) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int inicio, int antes, int qtd) { }
+
+            @Override
+            public void afterTextChanged(Editable texto) {
+                String n = texto.toString().replace("/", "");
+                StringBuilder formatado = new StringBuilder();
+                for (int i = 0; i < n.length() && i < 8; i++) {
+                    if (i == 2 || i == 4) formatado.append('/');
+                    formatado.append(n.charAt(i));
+                }
+                if (!formatado.toString().equals(texto.toString())) {
+                    texto.replace(0, texto.length(), formatado);
+                }
+            }
+        };
     }
 
     private void preencher() {
