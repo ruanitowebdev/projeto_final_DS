@@ -50,5 +50,4 @@ import android.database.sqlite.SQLiteOpenHelper;
             onCreate(db);
         }
     }
-}
 
