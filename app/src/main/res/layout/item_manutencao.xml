@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:id="@+id/txtTituloItem" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" />
+    <TextView android:id="@+id/txtDetalhesItem" android:layout_width="match_parent" android:layout_height="wrap_content"  />
+    <Button android:id="@+id/btnEditarItem" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Editar" />
+    <Button android:id="@+id/btnExcluirItem" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Excluir" />
+</LinearLayout>

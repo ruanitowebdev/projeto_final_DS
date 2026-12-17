@@ -1,4 +1,7 @@
-package com.example.projetofinal;
+package com.example.projetofinal.ui;
+
+import com.example.projetofinal.model.Manutencao;
+import com.example.projetofinal.R;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,8 +12,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.projetofinal.R;
-import com.example.projetofinal.Manutencao
 
 import java.util.List;
 import java.util.Locale;

@@ -1,4 +1,6 @@
-package com.example.projetofinal;
+package com.example.projetofinal.data;
+
+import com.example.projetofinal.model.Manutencao;
 
 
 import android.content.ContentValues;

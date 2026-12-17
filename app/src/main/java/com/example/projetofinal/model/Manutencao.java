@@ -1,4 +1,5 @@
-package com.example.projetofinal;
+package com.example.projetofinal.model;
+
 
 public class Manutencao {
 

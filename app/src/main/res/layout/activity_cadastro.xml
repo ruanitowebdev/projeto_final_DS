@@ -1,0 +1,11 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/txtCabecalho" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nova manutenção" android:textSize="20sp" />
+    <EditText android:id="@+id/edtServico" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Serviço" android:inputType="textCapSentences" />
+    <EditText android:id="@+id/edtCategoria" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Categoria" android:inputType="textCapSentences" />
+    <EditText android:id="@+id/edtValor" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Valor (R$)" android:inputType="numberDecimal" android:digits="0123456789.," />
+    <EditText android:id="@+id/edtKm" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Quilometragem" android:inputType="number" />
+    <EditText android:id="@+id/edtData" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Data (dd/MM/aaaa)" android:inputType="date" android:digits="0123456789/" />
+    <Button android:id="@+id/btnSalvar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Salvar" />
+</LinearLayout>
+</ScrollView>

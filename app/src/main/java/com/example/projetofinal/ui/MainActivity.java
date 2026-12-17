@@ -1,4 +1,8 @@
-package com.example.projetofinal;
+package com.example.projetofinal.ui;
+
+import com.example.projetofinal.model.Manutencao;
+import com.example.projetofinal.data.ManutencaoDao;
+import com.example.projetofinal.R;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -20,7 +24,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainActivity extends AppCompatActivity implements ManuntencaoAdapter.OnItemActionListener{
+public class MainActivity extends AppCompatActivity implements ManutencaoAdapter.OnItemActionListener{
     private ManutencaoAdapter adapter;
     public static final String Manutencao_ID_Extra= "extra_manutencao_id";
     private EditText EdtBuscarId;
@@ -29,13 +33,15 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
     private Button btn_NovaManutencao;
     private TextView txtvazio;
     private RecyclerView recyclerManutencao;
-    private ManutencaoDao dao ;
+    private ManutencaoDao dao;
+    private final List<Manutencao> itens = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         dao = new ManutencaoDao(this);
         mapearcomponents();
+        Telas.ajustarBordas(this);
         configurarRecyclerView();
         configurarEventos();
     }
@@ -59,8 +65,8 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
 
     }
     private void configurarEventos(){
-        btn_NovaManutencao.setOnClickListener( v-> AbrirFormulario(-1L));
-        btn_BuscarId.setOnClickListener(v -> BuscarPorId());
+        btn_NovaManutencao.setOnClickListener( v-> abrirFormulario(-1L));
+        btn_BuscarId.setOnClickListener(v -> buscarPorId());
         btn_LimparBusca.setOnClickListener(v->{
             EdtBuscarId.setText("");
             carregarListaCompleta();
@@ -68,7 +74,7 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
                }
                );
     }
-    private void  AbrirFormulario(long manutencaoId){
+    private void  abrirFormulario(long manutencaoId){
         Intent intent = new Intent(this, CadastroManutencaoActivity.class);
         if (manutencaoId >0){
             intent.putExtra(Manutencao_ID_Extra , manutencaoId);
@@ -113,10 +119,10 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
     }
 
     private void atualizarListaNaTela(List<Manutencao> novosItens) {
-        itensExibidos.clear();
-        itensExibidos.addAll(novosItens);
+        itens.clear();
+        itens.addAll(novosItens);
         adapter.notifyDataSetChanged();
-        txtvazio.setVisibility(itensExibidos.isEmpty() ? View.VISIBLE : View.GONE);
+        txtvazio.setVisibility(itens.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     @Override

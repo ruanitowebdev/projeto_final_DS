@@ -1,4 +1,5 @@
-package com.example.projetofinal;
+package com.example.projetofinal.data;
+
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
