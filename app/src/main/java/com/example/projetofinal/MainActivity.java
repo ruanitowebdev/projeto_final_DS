@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -13,6 +14,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements ManuntencaoAdapter.OnItemActionListener{
     private ManutencaoAdapter adapter;
@@ -70,4 +73,83 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
         startActivity(intent);
     }
 
+    private void buscarPorId() {
+        String textoId = edtBuscarId.getText().toString().trim();
+        if (textoId.isEmpty()) {
+            exibirMensagem("Informe um ID para buscar.");
+            return;
+        }
+        long idBuscado;
+        try {
+            idBuscado = Long.parseLong(textoId);
+        } catch (NumberFormatException e) {
+            exibirMensagem("ID inválido.");
+            return;
+        }
+
+        Manutencao encontrada = dao.buscarPorId(idBuscado);
+        if (dao.getUltimoErro() != null) {
+            exibirMensagem(dao.getUltimoErro());
+            return;
+        }
+
+        List<Manutencao> resultado = new ArrayList<>();
+        if (encontrada != null) {
+            resultado.add(encontrada);
+        } else {
+            exibirMensagem("Nenhuma manutenção encontrada com ID " + idBuscado + ".");
+        }
+        atualizarListaNaTela(resultado);
+    }
+    private void carregarListaCompleta() {
+        List<Manutencao> registros = dao.listarTodas();
+        if (dao.getUltimoErro() != null) {
+            exibirMensagem(dao.getUltimoErro());
+        }
+        atualizarListaNaTela(registros);
+    }
+
+    private void atualizarListaNaTela(List<Manutencao> novosItens) {
+        itensExibidos.clear();
+        itensExibidos.addAll(novosItens);
+        adapter.notifyDataSetChanged();
+        txtVazio.setVisibility(itensExibidos.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    public void onEditarClick(Manutencao manutencao) {
+        abrirFormulario(manutencao.getId());
+    }
+
+    @Override
+    public void onExcluirClick(Manutencao manutencao) {
+        new AlertDialog.Builder(this)
+                .setTitle("Confirmar exclusão")
+                .setMessage("Deseja realmente excluir #" + manutencao.getId() + " - " + manutencao.getServico() + "?")
+                .setPositiveButton("Excluir", (dialog, which) -> confirmarExclusao(manutencao.getId()))
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void confirmarExclusao(long id) {
+        int removidos = dao.excluir(id);
+        if (dao.getUltimoErro() != null) {
+            exibirMensagem(dao.getUltimoErro());
+            return;
+        }
+
+        if (removidos > 0) {
+            exibirMensagem("Manutenção excluída.");
+            carregarListaCompleta();
+        } else {
+            exibirMensagem("Registro não encontrado para exclusão.");
+        }
+    }
+
+    private void exibirMensagem(String mensagem) {
+        Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
+    }
 }
+
+
+
