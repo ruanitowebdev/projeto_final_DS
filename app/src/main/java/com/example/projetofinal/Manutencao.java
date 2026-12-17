@@ -1,10 +1,5 @@
 package com.example.projetofinal;
 
-
-
-/**
- * Representa um registro de manutenção preventiva ou corretiva do veículo.
- */
 public class Manutencao {
 
     private long id;

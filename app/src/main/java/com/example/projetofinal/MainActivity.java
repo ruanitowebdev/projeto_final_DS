@@ -2,11 +2,13 @@ package com.example.projetofinal;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -15,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements ManuntencaoAdapter.OnItemActionListener{
@@ -74,7 +77,7 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
     }
 
     private void buscarPorId() {
-        String textoId = edtBuscarId.getText().toString().trim();
+        String textoId = EdtBuscarId.getText().toString().trim();
         if (textoId.isEmpty()) {
             exibirMensagem("Informe um ID para buscar.");
             return;
@@ -102,7 +105,7 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
         atualizarListaNaTela(resultado);
     }
     private void carregarListaCompleta() {
-        List<Manutencao> registros = dao.listarTodas();
+        List<Manutencao> registros = dao.listarTodos();
         if (dao.getUltimoErro() != null) {
             exibirMensagem(dao.getUltimoErro());
         }
@@ -113,7 +116,7 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
         itensExibidos.clear();
         itensExibidos.addAll(novosItens);
         adapter.notifyDataSetChanged();
-        txtVazio.setVisibility(itensExibidos.isEmpty() ? View.VISIBLE : View.GONE);
+        txtvazio.setVisibility(itensExibidos.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     @Override
