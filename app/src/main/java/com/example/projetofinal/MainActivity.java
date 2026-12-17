@@ -1,5 +1,6 @@
 package com.example.projetofinal;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -52,7 +53,21 @@ public class MainActivity extends AppCompatActivity implements ManuntencaoAdapte
 
     }
     private void configurarEventos(){
+        btn_NovaManutencao.setOnClickListener( v-> AbrirFormulario(-1L));
+        btn_BuscarId.setOnClickListener(v -> BuscarPorId());
+        btn_LimparBusca.setOnClickListener(v->{
+            EdtBuscarId.setText("");
+            carregarListaCompleta();
 
+               }
+               );
+    }
+    private void  AbrirFormulario(long manutencaoId){
+        Intent intent = new Intent(this, CadastroManutencaoActivity.class);
+        if (manutencaoId >0){
+            intent.putExtra(Manutencao_ID_Extra , manutencaoId);
+        }
+        startActivity(intent);
     }
 
 }
