@@ -1,7 +1,7 @@
 # Controle de Manutenções de Veículo
 
-- **Nome:** PREENCHER
-- **Turma:** PREENCHER
+- **Nome:** ruanito amaral mota
+- **Turma:** g
 - **Tema:** manutenções de um veículo
 
 ## Requisitos funcionais
