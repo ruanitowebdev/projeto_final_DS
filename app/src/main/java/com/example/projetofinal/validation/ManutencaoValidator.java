@@ -1,5 +1,8 @@
 package com.example.projetofinal.validation;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
 import com.example.projetofinal.model.Manutencao;
 import com.example.projetofinal.model.ValidacaoException;
 
@@ -41,8 +44,8 @@ public class ManutencaoValidator {
         }
 
         String data = limparTexto(manutencao.getData());
-        if (!data.matches("\\d{2}/\\d{2}/\\d{4}")) {
-            throw new ValidacaoException("A data deve estar no formato dd/MM/aaaa.");
+        if (!dataValida(data)) {
+            throw new ValidacaoException("Informe uma data válida (dd/MM/aaaa).");
         }
 
         manutencao.setServico(servico);
@@ -67,6 +70,18 @@ public class ManutencaoValidator {
         }
         validar(m);
         return m;
+    }
+
+    private boolean dataValida(String data) {
+        if (!data.matches("\\d{2}/\\d{2}/\\d{4}")) return false;
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy", Locale.ROOT);
+        formato.setLenient(false);
+        try {
+            formato.parse(data);
+            return true;
+        } catch (ParseException e) {
+            return false;
+        }
     }
 
     private String limparTexto(String texto) {
